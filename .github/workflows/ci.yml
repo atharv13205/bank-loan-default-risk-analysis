@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt pytest
+
+      - name: Run the tests
+        run: python -m pytest -q
+
+      - name: Run the full pipeline on the clean data
+        run: |
+          python -m src.features
+          python -m src.train
+          python -m src.score
